@@ -1,26 +1,11 @@
----------------------------------------------------------------------------
-ImportError                               Traceback (most recent call last)
-Cell In[3], line 49
-     40 display(model_data.head())
-     42 # --- STEP 2: DEFINE THE NETWORK STRUCTURE (The DAG) ---
-     43 # This is where we draw the arrows based on our logic.
-     44 # Structure: 
-     45 #   [Churn Level] ----> [Crash Prediction]
-     46 #   [Security Status] -> [Crash Prediction]
-     47 #   [Test Quality] ----> [Crash Prediction]
----> 49 model = BayesianNetwork([
-     50     ('churn_level', 'crash_prediction'),
-     51     ('security_status', 'crash_prediction'),
-     52     ('test_quality', 'crash_prediction')
-     53 ])
-     55 print("✅ Network Structure Defined.")
-     57 # --- STEP 3: TRAIN THE MODEL (Learn from History) ---
-     58 # We use Maximum Likelihood to learn the probabilities from your 1000 rows
+INFO:pgmpy: Datatype (N=numerical, C=Categorical Unordered, O=Categorical Ordered) inferred from data: 
+ {'churn_level': 'O', 'security_status': 'O', 'test_quality': 'O', 'crash_prediction': 'C'}
+✅ Network Structure Defined.
+✅ Model Trained successfully!
 
-File C:\ProgramData\miniconda3\envs\abhi_zeiss\lib\site-packages\pgmpy\models\BayesianNetwork.py:3, in BayesianNetwork.__init__(self, ebunch, latents, lavaan_str, dagitty_str)
-      2 def __init__(self, ebunch=None, latents=set(), lavaan_str=None, dagitty_str=None):
-----> 3     raise ImportError(
-      4         "BayesianNetwork has been deprecated. Please use DiscreteBayesianNetwork instead."
-      5     )
+🤖 INTERROGATING THE MODEL...
+Scenario A (Low Churn + Safe + Good Tests): 0.0% Chance of Crash
+Scenario B (High Churn + Risky + Bad Tests): 77.3% Chance of Crash
+Scenario C (High Churn + Safe + Good Tests): 10.0% Chance of Crash
 
-ImportError: BayesianNetwork has been deprecated. Please use DiscreteBayesianNetwork instead.
+🏆 BAYESIAN MODEL ACCURACY: 79.5%
