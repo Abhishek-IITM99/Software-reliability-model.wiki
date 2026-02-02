@@ -1,1 +1,26 @@
-This section simulates how developers write code. It uses conditional probability to ensure that "messy" code is logically consistent.The Churn LogicThe script uses a bimodal distribution for code churn ($C$):80% Probability: Small updates ($10 \le C < 100$).20% Probability: Massive refactors ($200 \le C < 1000$).The Complexity CorrelationComplexity ($X$) is derived as a linear function of churn plus random noise ($N$):$$X = \lfloor \frac{C}{15} \rfloor + N_{int}(5, 20)$$This ensures that as the amount of code changed increases, the complexity score naturally trends upward.The Test Pass Rate ($\mu$)The pass rate follows a Normal Distribution where the mean shifts based on churn.If $C > 300$, the base pass rate drops to 90%.Otherwise, it stays at 99%.The final value includes Gaussian noise: $\text{Pass Rate} = \min(1.0, \mathcal{N}(\mu, 0.05))$.3. Phase 2: Security Vulnerabilities (df_security)This simulates a security scanner (like Black Duck). It uses discrete probability distributions to assign vulnerabilities to specific builds.Critical Vulns: 85% of builds have 0. Only 1% have "5" (high risk).High Vulns: 70% of builds have 0.Medium Vulns: Uniformly random between 0 and 5.4. Phase 3: The "Hidden Truth" (The Crash Logic)This is the most critical part of the code. It defines the Ground Truth for the machine learning model by calculating a Risk Score ($R$).The Risk EquationThe script calculates $R$ as a weighted sum of the engineering and security metrics:$$R = \left( \frac{C}{1000} \times 30 \right) + (V_{crit} \times 25) + P$$Where:$C$: Code Churn (contributes up to 30 points).$V_{crit}$: Critical Vulnerabilities (25 points each).$P$: A penalty of 40 points if the Test Pass Rate is below 95%.Probability of Failure ($P_{crash}$)The risk score is then converted into a probability:$$P_{crash} = \min(0.95, \frac{R}{100})$$The script then performs a Bernoulli Trial (a coin flip with weighted odds) using np.random.choice. If the "roll" results in a 1, an incident is recorded, including downtime and an error type (e.g., MEMORY_LEAK).5. Phase 4: Data PersistenceFinally, the script exports these dataframes to CSV files.The Challenge for the ML Model: The model will see the CSVs but it won't know the equations above. Its job will be to reverse-engineer these mathematical relationships to predict which build will cause the next INC-XXXXX.
+---------------------------------------------------------------------------
+ImportError                               Traceback (most recent call last)
+Cell In[3], line 49
+     40 display(model_data.head())
+     42 # --- STEP 2: DEFINE THE NETWORK STRUCTURE (The DAG) ---
+     43 # This is where we draw the arrows based on our logic.
+     44 # Structure: 
+     45 #   [Churn Level] ----> [Crash Prediction]
+     46 #   [Security Status] -> [Crash Prediction]
+     47 #   [Test Quality] ----> [Crash Prediction]
+---> 49 model = BayesianNetwork([
+     50     ('churn_level', 'crash_prediction'),
+     51     ('security_status', 'crash_prediction'),
+     52     ('test_quality', 'crash_prediction')
+     53 ])
+     55 print("✅ Network Structure Defined.")
+     57 # --- STEP 3: TRAIN THE MODEL (Learn from History) ---
+     58 # We use Maximum Likelihood to learn the probabilities from your 1000 rows
+
+File C:\ProgramData\miniconda3\envs\abhi_zeiss\lib\site-packages\pgmpy\models\BayesianNetwork.py:3, in BayesianNetwork.__init__(self, ebunch, latents, lavaan_str, dagitty_str)
+      2 def __init__(self, ebunch=None, latents=set(), lavaan_str=None, dagitty_str=None):
+----> 3     raise ImportError(
+      4         "BayesianNetwork has been deprecated. Please use DiscreteBayesianNetwork instead."
+      5     )
+
+ImportError: BayesianNetwork has been deprecated. Please use DiscreteBayesianNetwork instead.
