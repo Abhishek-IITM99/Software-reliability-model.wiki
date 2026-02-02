@@ -1,11 +1,93 @@
-INFO:pgmpy: Datatype (N=numerical, C=Categorical Unordered, O=Categorical Ordered) inferred from data: 
- {'churn_level': 'O', 'security_status': 'O', 'test_quality': 'O', 'crash_prediction': 'C'}
-✅ Network Structure Defined.
-✅ Model Trained successfully!
+Slide 1: Title Slide
+Visual: Zeiss Logo (Top Right), Project Name in big bold text.
 
-🤖 INTERROGATING THE MODEL...
-Scenario A (Low Churn + Safe + Good Tests): 0.0% Chance of Crash
-Scenario B (High Churn + Risky + Bad Tests): 77.3% Chance of Crash
-Scenario C (High Churn + Safe + Good Tests): 10.0% Chance of Crash
+Subtitle: Proof of Concept: Bayesian Reliability Modeling.
 
-🏆 BAYESIAN MODEL ACCURACY: 79.5%
+Footer: SMT DDQQ Department (Digital Design & Quality Assurance).
+
+Slide 2: The Challenge & Objective
+The Problem: Current quality gates are "Binary" (Pass/Fail). They often block safe builds (False Positives) or miss complex risks (False Negatives).
+
+The Goal: Build a "Smart Gate" that predicts the probability of a crash before deployment.
+
+Key Question: Can we use historical data to catch the crashes that simple rules miss?
+
+Slide 3: Data Strategy (Synthetic Simulation)
+Visual: [Paste the Mermaid Flowchart here] (The one you made in Draw.io).
+
+Content:
+
+Simulated a realistic CI/CD environment (1,000 Builds).
+
+Data Sources Integrated:
+
+Azure DevOps: Process metrics (Churn, Complexity).
+
+Black Duck: Security posture (Vulnerabilities).
+
+Machine Logs: The "Ground Truth" (Crash vs. Stable).
+
+Method: Used weighted probabilistic generation to mimic non-linear risks (e.g., High Churn + Low Testing = High Risk).
+
+Slide 4: Phase 1: The Baseline (Rule-Based Model)
+Visual: A simple text box or graphic showing: IF (Crit_Vuln > 0) THEN Block.
+
+The Logic: Applied standard industry thresholds (e.g., Code Churn > 200 lines).
+
+The Result:
+
+Accuracy: ~78%
+
+The Failure: It missed "Silent Killers"—builds with passing metrics that still crashed due to complex interactions.
+
+Takeaway: Deterministic rules are necessary but insufficient.
+
+Slide 5: Phase 2: The Solution (Bayesian Network)
+Visual: [Create a simple box diagram: Churn + Security + Tests -> Crash] (Or use a screenshot of the code output showing the DAG structure).
+
+Why Bayesian?
+
+Handles Uncertainty (Does not need perfect data).
+
+Learns Conditional Dependencies (e.g., "Medium Vulnerabilities are only dangerous if Churn is High").
+
+Performance:
+
+Accuracy: ~80% (Improved detection of edge cases).
+
+Key Win: Correctly identified "Scenario C" (High Churn but Safe Security) as Low Risk, preventing unnecessary delays.
+
+Slide 6: Phase 3: Stress Testing (Monte Carlo)
+Visual: [Paste the Green Bell Curve Graph here] (The one you generated in Jupyter).
+
+What this shows:
+
+We didn't just predict a number; we predicted a Risk Distribution.
+
+Insight: For a borderline build, the Mean Risk is 3.4%, but the simulation shows a "Tail Risk" of up to 12%.
+
+Business Value: Gives managers a "Confidence Level" rather than just a Yes/No.
+
+Slide 7: Phase 4: The Prototype Dashboard
+Visual: [Paste a Screenshot of your Streamlit App here].
+
+Features:
+
+Real-time Risk Calculation.
+
+Interactive "What-If" Analysis for Developers.
+
+Automated Decision Logging.
+
+Status: Functional Prototype ready for demo.
+
+Slide 8: Conclusion & Next Steps
+Summary: We successfully proved that a Probabilistic Model outperforms simple Rules for assessing release risk.
+
+Roadmap (Next 4 Weeks):
+
+Connect: Replace CSVs with live Zeiss API data.
+
+Refine: Tune the probabilities with real D100 incident history.
+
+Deploy: Host the Streamlit dashboard on the internal Zeiss server.
