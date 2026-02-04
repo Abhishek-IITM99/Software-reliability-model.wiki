@@ -91,3 +91,101 @@ Connect: Replace CSVs with live Zeiss API data.
 Refine: Tune the probabilities with real D100 incident history.
 
 Deploy: Host the Streamlit dashboard on the internal Zeiss server.
+
+
+{
+  "LeanIXApplications": [
+    {
+      "LeanIxApplicationId": "4ddd3242-3d08-4205-a5ab-3f9acb7a2060",
+      "Repositories": [
+        {
+          "Id": "4d94b793-a824-4ed4-b41b-1a1e51e12868",
+          "DefaultBranch": "refs/heads/develop",
+          "IsDisabled": false,
+          "IsFork": true,
+          "Name": "MiDaS.ERIS.API",
+          "Size": 25913211,
+          "Url": "https://dev.azure.com/ZEISSgroup-SMT/6f689bc1-dd62-43f8-9096-b6785e83b213/_apis/git/repositories/4d94b793-a824-4ed4-b41b-1a1e51e12868",
+          "AmountOfCommits": 5957,
+          "Branches": [
+            {
+              "Name": "refs/heads/develop",
+              "Url": "https://dev.azure.com/ZEISSgroup-SMT/6f689bc1-dd62-43f8-9096-b6785e83b213/_apis/git/repositories/4d94b793-a824-4ed4-b41b-1a1e51e12868/refs?filter=heads%2Fdevelop",
+              "Commits": [
+                {
+                  "Id": "9ae129fc28abda8c38d971eb50ed0c4cfb9846b0",
+                  "ChangeCountAdd": 0,
+                  "ChangeCountEdit": 2,
+                  "ChangeCountDelete": 0,
+                  "ChangeCountTotal": 2,
+                  "CommitDate": "2026-01-27T05:48:53Z",
+                  "RelatedWorkItems": [
+                    {
+                      "Id": "1629589",
+                      "Title": null,
+                      "Status": null,
+                      "WorkItemType": null,
+                      "AreaPath": null,
+                      "IterationPath": null,
+                      "Url": "https://dev.azure.com/ZEISSgroup-SMT/_apis/wit/workItems/1629589"
+                    }
+                  ],
+                  "Url": "https://dev.azure.com/ZEISSgroup-SMT/6f689bc1-dd62-43f8-9096-b6785e83b213/_apis/git/repositories/4d94b793-a824-4ed4-b41b-1a1e51e12868/commits/9ae129fc28abda8c38d971eb50ed0c4cfb9846b0"
+                },
+                {
+                  "Id": "022e56a26c31b2ff8f81547463bfce826a051a1f",
+                  "ChangeCountAdd": 11,
+                  "ChangeCountEdit": 5,
+                  "ChangeCountDelete": 0,
+                  "ChangeCountTotal": 16,
+                  "CommitDate": "2025-12-23T14:07:22Z",
+                  "RelatedWorkItems": [
+                    {
+                      "Id": "1617082",
+                      "Title": null,
+                      "Status": null,
+                      "WorkItemType": null,
+                      "AreaPath": null,
+                      "IterationPath": null,
+                      "Url": "https://dev.azure.com/ZEISSgroup-SMT/_apis/wit/workItems/1617082"
+                    }
+                  ],
+                  "Url": "https://dev.azure.com/ZEISSgroup-SMT/6f689bc1-dd62-43f8-9096-b6785e83b213/_apis/git/repositories/4d94b793-a824-4ed4-b41b-1a1e51e12868/commits/022e56a26c31b2ff8f81547463bfce826a051a1f"
+                },
+                {
+                  "Id": "b841fdb63e0379193fb6237efcfb358c09d1b348",
+                  "ChangeCountAdd": 4,
+                  "ChangeCountEdit": 3,
+                  "ChangeCountDelete": 0,
+                  "ChangeCountTotal": 7,
+                  "CommitDate": "2025-12-19T05:48:41Z",
+                  "RelatedWorkItems": [
+                    {
+                      "Id": "1640040",
+                      "Title": null,
+                      "Status": null,
+                      "WorkItemType": null,
+                      "AreaPath": null,
+                      "IterationPath": null,
+                      "Url": "https://dev.azure.com/ZEISSgroup-SMT/_apis/wit/workItems/1640040"
+                    }
+                  ],
+                  "Url": "https://dev.azure.com/ZEISSgroup-SMT/6f689bc1-dd62-43f8-9096-b6785e83b213/_apis/git/repositories/4d94b793-a824-4ed4-b41b-1a1e51e12868/commits/b841fdb63e0379193fb6237efcfb358c09d1b348"
+                },
+                {
+                  "Id": "b4985965a527640a14549110511a987abf67ef20",
+                  "ChangeCountAdd": 0,
+                  "ChangeCountEdit": 7,
+                  "ChangeCountDelete": 0,
+                  "ChangeCountTotal": 7,
+                  "CommitDate": "2025-12-17T14:22:01Z",
+                  "RelatedWorkItems": [
+                    {
+                      "Id": "1609723",
+                      "Title": null,
+                      "Status": null,
+                      "WorkItemType": null,
+                      "AreaPath": null,
+                      "IterationPath": null,
+                      "Url": "https://dev.azure.com/ZEISSgroup-SMT/_apis/wit/workItems/1609723"
+                    },
